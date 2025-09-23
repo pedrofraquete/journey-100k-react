@@ -2,7 +2,7 @@
 // HOOK DE PERFORMANCE - MONITORAMENTO DE RE-RENDERS
 // =================================================================
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useMemo, useCallback } from 'react'
 
 /**
  * Hook para monitorar re-renders de componentes (apenas em desenvolvimento)
