@@ -347,6 +347,7 @@ export default function Dashboard() {
           </Card>
         </motion.div>
       </div>
+      )}
 
       {/* Tarefas da Semana */}
       <motion.div
