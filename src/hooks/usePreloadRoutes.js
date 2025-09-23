@@ -11,7 +11,8 @@ import { preloadCriticalRoutes, preloadByRole } from '@/utils/preloader'
  * baseado no usuário logado e padrões de uso
  */
 export const usePreloadRoutes = () => {
-  const { user, isAuthenticated } = useAuth()
+  const { user } = useAuth()
+  const isAuthenticated = !!user
 
   useEffect(() => {
     if (!isAuthenticated || !user) return
