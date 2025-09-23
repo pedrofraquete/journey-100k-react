@@ -239,11 +239,11 @@ const OptimizedHeader = memo(function OptimizedHeader() {
     }
   }, [darkMode])
 
-  const toggleNotifications = useStableCallback(() => {
+  const toggleNotifications = useCallback(() => {
     setShowNotifications(!showNotifications)
   }, [showNotifications])
 
-  const toggleUserMenu = useStableCallback(() => {
+  const toggleUserMenu = useCallback(() => {
     setShowUserMenu(!showUserMenu)
   }, [showUserMenu])
 
