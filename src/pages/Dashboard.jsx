@@ -24,7 +24,7 @@ import {
 } from 'lucide-react'
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { motion } from 'framer-motion'
-import { mockData } from '@/lib/supabase'
+import apiService from '@/lib/api'
 
 // Dados para os gráficos
 const revenueData = [
