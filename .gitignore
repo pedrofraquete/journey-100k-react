@@ -221,3 +221,11 @@ config.local.json
 # Arquivos de lock alternativos
 package-lock.json
 yarn.lock
+-e 
+# Environment files
+*.env
+*.env.*
+-e 
+# Environment files
+*.env
+*.env.*
