@@ -5,13 +5,11 @@
 import { memo, useMemo } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { usePreloadRoutes } from '@/hooks/usePreloadRoutes'
-import { usePerformanceMetrics } from '@/hooks/usePerformance'
 import OptimizedSidebar from './OptimizedSidebar'
 import OptimizedHeader from './OptimizedHeader'
 
 const OptimizedLayout = memo(function OptimizedLayout({ children }) {
   const { user } = useAuth()
-  const { renderCount } = usePerformanceMetrics('OptimizedLayout')
   
   // Ativar preload automático de rotas
   usePreloadRoutes()
