@@ -203,6 +203,7 @@ function App() {
             </Routes>
           </LayoutComponent>
         </Router>
+        <PerformanceMonitor />
       </AuthProvider>
     </ErrorBoundary>
   )
