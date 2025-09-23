@@ -258,8 +258,8 @@ async def root():
 async def health_check():
     try:
         # Test database connection
-        db_status = "connected" if database else "disconnected"
-        if database:
+        db_status = "connected" if database is not None else "disconnected"
+        if database is not None:
             # Simple ping to test connection
             await database.command("ping")
         
