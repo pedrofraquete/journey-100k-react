@@ -182,7 +182,6 @@ const QuickActions = memo(function QuickActions() {
 })
 
 const OptimizedDashboard = memo(function OptimizedDashboard() {
-  const { renderCount } = usePerformanceMetrics('OptimizedDashboard')
   const [selectedPeriod, setSelectedPeriod] = useState('month')
 
   // Callback estável para mudança de período
