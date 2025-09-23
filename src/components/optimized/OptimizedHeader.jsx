@@ -201,13 +201,11 @@ const OptimizedHeader = memo(function OptimizedHeader() {
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
   const { user, signOut } = useAuth()
-  const { renderCount } = usePerformanceMetrics('OptimizedHeader')
-  
   const notificationRef = useRef(null)
   const userMenuRef = useRef(null)
 
   // Callbacks estáveis
-  const handleSearch = useStableCallback((e) => {
+  const handleSearch = useCallback((e) => {
     e.preventDefault()
     if (searchQuery.trim()) {
       console.log('Buscar por:', searchQuery)
