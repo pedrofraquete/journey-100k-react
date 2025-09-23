@@ -23,7 +23,11 @@ const USE_OPTIMIZED_COMPONENTS = process.env.REACT_APP_USE_OPTIMIZED === 'true' 
 import Login from '@/pages/Login'
 
 // Páginas com lazy loading (carregamento sob demanda)
-const Dashboard = lazy(() => import('@/pages/Dashboard'))
+const Dashboard = lazy(() => 
+  USE_OPTIMIZED_COMPONENTS 
+    ? import('@/components/optimized/OptimizedDashboard')
+    : import('@/pages/Dashboard')
+)
 const Employees = lazy(() => import('@/pages/Employees'))
 const Projects = lazy(() => import('@/pages/Projects'))
 const Financial = lazy(() => import('@/pages/Financial'))
