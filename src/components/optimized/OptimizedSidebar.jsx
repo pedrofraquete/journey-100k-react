@@ -166,10 +166,8 @@ const OptimizedSidebar = memo(function OptimizedSidebar() {
   const [isMobile, setIsMobile] = useState(false)
   const { user, signOut, canAccess } = useAuth()
   const location = useLocation()
-  const { renderCount } = usePerformanceMetrics('OptimizedSidebar')
-
   // Callbacks estáveis
-  const toggleSidebar = useStableCallback(() => {
+  const toggleSidebar = useCallback(() => {
     const newState = !collapsed
     setCollapsed(newState)
     if (!isMobile) {
