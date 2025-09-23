@@ -1,9 +1,9 @@
 // =================================================================
-// CONTEXTO DE AUTENTICAÇÃO REACT
+// CONTEXTO DE AUTENTICAÇÃO REACT - COM BACKEND REAL
 // =================================================================
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import { auth } from '@/lib/supabase'
+import apiService from '@/lib/api'
 
 const AuthContext = createContext({})
 
@@ -28,44 +28,48 @@ export const AuthProvider = ({ children }) => {
   const checkUser = async () => {
     try {
       setLoading(true)
-      const { data, error } = await auth.getUser()
       
-      if (data?.user && !error) {
-        setUser(data.user)
+      // Primeiro, verificar se há dados no localStorage
+      const savedUser = apiService.getCurrentUser()
+      if (savedUser && apiService.token) {
+        setUser(savedUser)
         setIsAuthenticated(true)
-        // Salvar no localStorage para persistência
-        localStorage.setItem('journey_user', JSON.stringify(data.user))
-      } else {
-        // Verificar localStorage como fallback
-        const savedUser = localStorage.getItem('journey_user')
-        if (savedUser) {
-          const userData = JSON.parse(savedUser)
-          setUser(userData)
-          setIsAuthenticated(true)
+        
+        // Tentar atualizar dados do servidor
+        try {
+          const updatedUser = await apiService.refreshCurrentUser()
+          if (updatedUser) {
+            setUser(updatedUser)
+          }
+        } catch (error) {
+          // Se falhar ao atualizar, manter dados locais
+          console.warn('Failed to refresh user data:', error)
         }
       }
     } catch (error) {
       console.error('Erro ao verificar usuário:', error)
+      // Limpar dados em caso de erro
+      apiService.logout()
+      setUser(null)
+      setIsAuthenticated(false)
     } finally {
       setLoading(false)
     }
   }
 
-  const signIn = async (email, password) => {
+  const signIn = async (username, password) => {
     try {
       setLoading(true)
-      const { data, error } = await auth.signIn(email, password)
+      const result = await apiService.login(username, password)
       
-      if (data?.user && !error) {
-        setUser(data.user)
+      if (result.success) {
+        setUser(result.user)
         setIsAuthenticated(true)
-        // Salvar no localStorage
-        localStorage.setItem('journey_user', JSON.stringify(data.user))
         return { success: true }
       } else {
         return { 
           success: false, 
-          error: error?.message || 'Erro ao fazer login' 
+          error: result.error || 'Erro ao fazer login' 
         }
       }
     } catch (error) {
@@ -81,11 +85,9 @@ export const AuthProvider = ({ children }) => {
   const signOut = async () => {
     try {
       setLoading(true)
-      await auth.signOut()
+      apiService.logout()
       setUser(null)
       setIsAuthenticated(false)
-      // Limpar localStorage
-      localStorage.removeItem('journey_user')
       return { success: true }
     } catch (error) {
       return { 
