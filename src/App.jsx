@@ -6,10 +6,14 @@ import { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from '@/contexts/AuthContext'
 import Layout from '@/components/Layout'
+import OptimizedLayout from '@/components/optimized/OptimizedLayout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { RouteLoader } from '@/components/ui/loading'
 import './App.css'
+
+// Flag para ativar componentes otimizados (pode ser controlada por env var)
+const USE_OPTIMIZED_COMPONENTS = process.env.REACT_APP_USE_OPTIMIZED === 'true' || true
 
 // =================================================================
 // LAZY LOADING - IMPORTAÇÕES SOB DEMANDA
