@@ -14,7 +14,7 @@ import { PerformanceMonitor } from '@/components/PerformanceMonitor'
 import './App.css'
 
 // Flag para ativar componentes otimizados (pode ser controlada por env var)
-const USE_OPTIMIZED_COMPONENTS = process.env.REACT_APP_USE_OPTIMIZED === 'true' || true
+const USE_OPTIMIZED_COMPONENTS = false
 
 // =================================================================
 // LAZY LOADING - IMPORTAÇÕES SOB DEMANDA
