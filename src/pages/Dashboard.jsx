@@ -63,10 +63,32 @@ export default function Dashboard() {
   const [recentTransactions, setRecentTransactions] = useState([])
 
   useEffect(() => {
-    // Simular carregamento de dados
-    setRecentProjects(mockData.projects.slice(0, 3))
-    setRecentTransactions(mockData.transactions.slice(0, 4))
+    loadDashboardData()
   }, [])
+
+  const loadDashboardData = async () => {
+    try {
+      // Carregar dados reais da API
+      const analytics = await apiService.getDashboardAnalytics()
+      setMetrics(analytics.metrics)
+      
+      // Para projetos e transações, vamos carregar dados reais também
+      const [projects, transactions] = await Promise.all([
+        apiService.getProjects(),
+        apiService.getTransactions().catch(() => []) // Fallback se não tiver permissão
+      ])
+      
+      setRecentProjects(projects.slice(0, 3))
+      setRecentTransactions(transactions.slice(0, 4))
+    } catch (error) {
+      console.error('Erro ao carregar dados do dashboard:', error)
+      // Fallback para dados mock em caso de erro
+      const { mockData } = await import('@/lib/supabase')
+      setMetrics(mockData.metrics)
+      setRecentProjects(mockData.projects.slice(0, 3))
+      setRecentTransactions(mockData.transactions.slice(0, 4))
+    }
+  }
 
   const getGreeting = () => {
     const hour = new Date().getHours()
