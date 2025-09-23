@@ -3,11 +3,16 @@
 // =================================================================
 
 import { useAuth } from '@/contexts/AuthContext'
+import { usePreloadRoutes } from '@/hooks/usePreloadRoutes'
 import Sidebar from './Sidebar'
 import Header from './Header'
 
 export default function Layout({ children }) {
-  const { isAuthenticated } = useAuth()
+  const { user } = useAuth()
+  const isAuthenticated = !!user
+  
+  // Ativar preload automático de rotas
+  usePreloadRoutes()
 
   // Se não estiver autenticado, renderizar apenas o conteúdo (página de login)
   if (!isAuthenticated) {
