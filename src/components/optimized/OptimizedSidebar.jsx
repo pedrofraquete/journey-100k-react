@@ -7,7 +7,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { preloadOnHover } from '@/utils/preloader'
-import { useCallback } from 'react'
 import { 
   LayoutDashboard, 
   Users, 
