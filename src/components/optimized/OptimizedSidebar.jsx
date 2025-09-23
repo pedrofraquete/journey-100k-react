@@ -175,11 +175,11 @@ const OptimizedSidebar = memo(function OptimizedSidebar() {
     }
   }, [collapsed, isMobile])
 
-  const handleSignOut = useStableCallback(async () => {
+  const handleSignOut = useCallback(async () => {
     await signOut()
   }, [signOut])
 
-  const getInitials = useStableCallback((name) => {
+  const getInitials = useCallback((name) => {
     if (!name) return 'U'
     return name.split(' ')
       .map(word => word.charAt(0))
