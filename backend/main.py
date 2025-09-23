@@ -256,11 +256,25 @@ async def root():
 
 @app.get("/api/health")
 async def health_check():
-    return {
-        "status": "healthy",
-        "timestamp": datetime.utcnow(),
-        "database": "connected" if database else "disconnected"
-    }
+    try:
+        # Test database connection
+        db_status = "connected" if database else "disconnected"
+        if database:
+            # Simple ping to test connection
+            await database.command("ping")
+        
+        return {
+            "status": "healthy",
+            "timestamp": datetime.utcnow(),
+            "database": db_status
+        }
+    except Exception as e:
+        return {
+            "status": "unhealthy", 
+            "timestamp": datetime.utcnow(),
+            "database": "error",
+            "error": str(e)
+        }
 
 # Authentication Routes
 @app.post("/api/v1/auth/login", response_model=Token)
