@@ -8,6 +8,15 @@ import Layout from '@/components/Layout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import Login from '@/pages/Login'
 import Dashboard from '@/pages/Dashboard'
+import Employees from '@/pages/Employees'
+import Projects from '@/pages/Projects'
+import Financial from '@/pages/Financial'
+import Timesheet from '@/pages/Timesheet'
+import Chat from '@/pages/Chat'
+import Documents from '@/pages/Documents'
+import Reports from '@/pages/Reports'
+import Gamification from '@/pages/Gamification'
+import Settings from '@/pages/Settings'
 import './App.css'
 
 function App() {
@@ -29,129 +38,92 @@ function App() {
               } 
             />
             
-            {/* Placeholder para outras páginas */}
+            {/* Funcionários */}
             <Route 
               path="/employees" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Funcionários</h1>
-                    <p className="text-muted-foreground">
-                      Módulo de gestão de funcionários em desenvolvimento.
-                    </p>
-                  </div>
+                  <Employees />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Projetos */}
             <Route 
               path="/projects" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Projetos</h1>
-                    <p className="text-muted-foreground">
-                      Módulo de gestão de projetos em desenvolvimento.
-                    </p>
-                  </div>
+                  <Projects />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Financeiro */}
             <Route 
               path="/financial" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Financeiro</h1>
-                    <p className="text-muted-foreground">
-                      Módulo financeiro em desenvolvimento.
-                    </p>
-                  </div>
+                  <Financial />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Chat */}
             <Route 
               path="/chat" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Chat</h1>
-                    <p className="text-muted-foreground">
-                      Sistema de chat em desenvolvimento.
-                    </p>
-                  </div>
+                  <Chat />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Ponto Digital */}
             <Route 
               path="/ponto" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Ponto Digital</h1>
-                    <p className="text-muted-foreground">
-                      Sistema de ponto digital em desenvolvimento.
-                    </p>
-                  </div>
+                  <Timesheet />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Documentos */}
             <Route 
               path="/documents" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Documentos</h1>
-                    <p className="text-muted-foreground">
-                      Gestão de documentos em desenvolvimento.
-                    </p>
-                  </div>
+                  <Documents />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Relatórios */}
             <Route 
               path="/reports" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Relatórios</h1>
-                    <p className="text-muted-foreground">
-                      Sistema de relatórios em desenvolvimento.
-                    </p>
-                  </div>
+                  <Reports />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Gamificação */}
             <Route 
               path="/gamification" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Gamificação</h1>
-                    <p className="text-muted-foreground">
-                      Sistema de gamificação em desenvolvimento.
-                    </p>
-                  </div>
+                  <Gamification />
                 </ProtectedRoute>
               } 
             />
             
+            {/* Configurações */}
             <Route 
               path="/settings" 
               element={
                 <ProtectedRoute requiredRoles={['super_admin', 'admin']}>
-                  <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-4">Configurações</h1>
-                    <p className="text-muted-foreground">
-                      Configurações do sistema em desenvolvimento.
-                    </p>
-                  </div>
+                  <Settings />
                 </ProtectedRoute>
               } 
             />
