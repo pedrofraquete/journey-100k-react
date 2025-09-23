@@ -65,11 +65,13 @@ function LazyRoute({ children, requiredRoles }) {
 // =================================================================
 
 function App() {
+  const LayoutComponent = USE_OPTIMIZED_COMPONENTS ? OptimizedLayout : Layout
+
   return (
     <ErrorBoundary>
       <AuthProvider>
         <Router>
-          <Layout>
+          <LayoutComponent>
             <Routes>
               {/* Rota pública - Login (sem lazy loading) */}
               <Route path="/login" element={<Login />} />
