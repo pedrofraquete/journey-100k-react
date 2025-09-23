@@ -29,12 +29,14 @@ const navigationItems = [
     title: 'Dashboard',
     href: '/dashboard',
     icon: LayoutDashboard,
+    routeName: 'dashboard',
     roles: ['super_admin', 'admin', 'manager', 'employee']
   },
   {
     title: 'Funcionários',
     href: '/employees',
     icon: Users,
+    routeName: 'employees',
     roles: ['super_admin', 'admin', 'manager'],
     badge: null
   },
@@ -42,12 +44,14 @@ const navigationItems = [
     title: 'Projetos',
     href: '/projects',
     icon: FolderOpen,
+    routeName: 'projects',
     roles: ['super_admin', 'admin', 'manager', 'employee']
   },
   {
     title: 'Financeiro',
     href: '/financial',
     icon: DollarSign,
+    routeName: 'financial',
     roles: ['super_admin', 'admin'],
     badge: 'new'
   },
@@ -55,6 +59,7 @@ const navigationItems = [
     title: 'Chat',
     href: '/chat',
     icon: MessageCircle,
+    routeName: 'chat',
     roles: ['super_admin', 'admin', 'manager', 'employee'],
     badge: '3'
   },
@@ -62,30 +67,35 @@ const navigationItems = [
     title: 'Ponto Digital',
     href: '/ponto',
     icon: Clock,
+    routeName: 'timesheet',
     roles: ['super_admin', 'admin', 'manager', 'employee']
   },
   {
     title: 'Documentos',
     href: '/documents',
     icon: FileText,
+    routeName: 'documents',
     roles: ['super_admin', 'admin', 'manager', 'employee']
   },
   {
     title: 'Relatórios',
     href: '/reports',
     icon: BarChart3,
+    routeName: 'reports',
     roles: ['super_admin', 'admin', 'manager']
   },
   {
     title: 'Gamificação',
     href: '/gamification',
     icon: Trophy,
+    routeName: 'gamification',
     roles: ['super_admin', 'admin', 'manager', 'employee']
   },
   {
     title: 'Configurações',
     href: '/settings',
     icon: Settings,
+    routeName: 'settings',
     roles: ['super_admin', 'admin']
   }
 ]
