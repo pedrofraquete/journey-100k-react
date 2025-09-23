@@ -226,7 +226,7 @@ const OptimizedHeader = memo(function OptimizedHeader() {
       .toUpperCase()
   }, [])
 
-  const toggleTheme = useStableCallback(() => {
+  const toggleTheme = useCallback(() => {
     const newTheme = !darkMode
     setDarkMode(newTheme)
     
