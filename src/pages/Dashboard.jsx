@@ -247,9 +247,11 @@ export default function Dashboard() {
           </Card>
         </motion.div>
       </motion.div>
+      )}
 
       {/* Gráficos */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      {metrics && (
+        <div className="grid gap-6 lg:grid-cols-2">
         
         {/* Receita vs Despesas */}
         <motion.div
