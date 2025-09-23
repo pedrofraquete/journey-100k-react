@@ -6,7 +6,7 @@ import { memo, useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { usePerformanceMetrics, useStableCallback } from '@/hooks/usePerformance'
+import { useCallback } from 'react'
 import { 
   Search, 
   Bell, 
