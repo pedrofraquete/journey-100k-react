@@ -58,7 +58,7 @@ const tasksData = [
 
 export default function Dashboard() {
   const { user } = useAuth()
-  const [metrics, setMetrics] = useState(mockData.metrics)
+  const [metrics, setMetrics] = useState(null)
   const [recentProjects, setRecentProjects] = useState([])
   const [recentTransactions, setRecentTransactions] = useState([])
 
