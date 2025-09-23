@@ -10,6 +10,7 @@ import OptimizedLayout from '@/components/optimized/OptimizedLayout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { RouteLoader } from '@/components/ui/loading'
+import { PerformanceMonitor } from '@/components/PerformanceMonitor'
 import './App.css'
 
 // Flag para ativar componentes otimizados (pode ser controlada por env var)
