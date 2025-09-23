@@ -200,7 +200,7 @@ function App() {
                 } 
               />
             </Routes>
-          </Layout>
+          </LayoutComponent>
         </Router>
       </AuthProvider>
     </ErrorBoundary>
