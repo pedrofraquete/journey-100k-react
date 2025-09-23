@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { Button } from '@/components/ui/button'
+import { preloadOnHover } from '@/utils/preloader'
 import { 
   LayoutDashboard, 
   Users, 
