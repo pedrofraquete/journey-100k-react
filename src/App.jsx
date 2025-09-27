@@ -1,20 +1,16 @@
 // =================================================================
-// APLICAÇÃO PRINCIPAL REACT - JOURNEY 100K (PERFORMANCE OPTIMIZED)
+// APLICAÇÃO PRINCIPAL REACT - JOURNEY 100K
 // =================================================================
 
 import { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from '@/contexts/AuthContext'
 import Layout from '@/components/Layout'
-import OptimizedLayout from '@/components/optimized/OptimizedLayout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { RouteLoader } from '@/components/ui/loading'
 import { PerformanceMonitor } from '@/components/PerformanceMonitor'
 import './App.css'
-
-// Flag para ativar componentes otimizados (pode ser controlada por env var)
-const USE_OPTIMIZED_COMPONENTS = true
 
 // =================================================================
 // LAZY LOADING - IMPORTAÇÕES SOB DEMANDA
@@ -24,11 +20,7 @@ const USE_OPTIMIZED_COMPONENTS = true
 import Login from '@/pages/Login'
 
 // Páginas com lazy loading (carregamento sob demanda)
-const Dashboard = lazy(() => 
-  USE_OPTIMIZED_COMPONENTS 
-    ? import('@/components/optimized/OptimizedDashboard')
-    : import('@/pages/Dashboard')
-)
+const Dashboard = lazy(() => import('@/pages/Dashboard'))
 const Employees = lazy(() => import('@/pages/Employees'))
 const Projects = lazy(() => import('@/pages/Projects'))
 const Financial = lazy(() => import('@/pages/Financial'))
@@ -66,13 +58,11 @@ function LazyRoute({ children, requiredRoles }) {
 // =================================================================
 
 function App() {
-  const LayoutComponent = USE_OPTIMIZED_COMPONENTS ? OptimizedLayout : Layout
-
   return (
     <ErrorBoundary>
       <AuthProvider>
         <Router>
-          <LayoutComponent>
+          <Layout>
             <Routes>
               {/* Rota pública - Login (sem lazy loading) */}
               <Route path="/login" element={<Login />} />
@@ -127,9 +117,9 @@ function App() {
                 } 
               />
               
-              {/* Ponto Digital */}
+              {/* Timesheet */}
               <Route 
-                path="/ponto" 
+                path="/timesheet" 
                 element={
                   <LazyRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
                     <Timesheet />
@@ -201,7 +191,7 @@ function App() {
                 } 
               />
             </Routes>
-          </LayoutComponent>
+          </Layout>
         </Router>
         <PerformanceMonitor />
       </AuthProvider>
