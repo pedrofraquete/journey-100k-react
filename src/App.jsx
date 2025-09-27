@@ -1,5 +1,5 @@
 // =================================================================
-// APLICAÇÃO PRINCIPAL REACT - JOURNEY 100K (PERFORMANCE OPTIMIZED)
+// APLICAÇÃO PRINCIPAL REACT - JOURNEY 100K
 // =================================================================
 
 import { Suspense, lazy } from 'react'
@@ -9,6 +9,7 @@ import Layout from '@/components/Layout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { RouteLoader } from '@/components/ui/loading'
+import { PerformanceMonitor } from '@/components/PerformanceMonitor'
 import './App.css'
 
 // =================================================================
@@ -116,9 +117,9 @@ function App() {
                 } 
               />
               
-              {/* Ponto Digital */}
+              {/* Timesheet */}
               <Route 
-                path="/ponto" 
+                path="/timesheet" 
                 element={
                   <LazyRoute requiredRoles={['super_admin', 'admin', 'manager', 'employee']}>
                     <Timesheet />
@@ -192,6 +193,7 @@ function App() {
             </Routes>
           </Layout>
         </Router>
+        <PerformanceMonitor />
       </AuthProvider>
     </ErrorBoundary>
   )

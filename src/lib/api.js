@@ -2,8 +2,8 @@
 // API SERVICE - INTEGRAÇÃO COM BACKEND REAL
 // =================================================================
 
-const API_BASE_URL = 'http://localhost:8001'
-const API_V1_URL = `${API_BASE_URL}/api/v1`
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8001'
+const API_V1_URL = import.meta.env.VITE_API_V1_URL || `${API_BASE_URL}/api/v1`
 
 // Storage para token JWT
 const TOKEN_KEY = 'journey_token'

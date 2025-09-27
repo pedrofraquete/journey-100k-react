@@ -2,17 +2,27 @@
 // LAYOUT PRINCIPAL DA APLICAÇÃO
 // =================================================================
 
+import { memo, useMemo } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { usePreloadRoutes } from '@/hooks/usePreloadRoutes'
 import Sidebar from './Sidebar'
 import Header from './Header'
 
-export default function Layout({ children }) {
+const Layout = memo(function Layout({ children }) {
   const { user } = useAuth()
-  const isAuthenticated = !!user
   
   // Ativar preload automático de rotas
   usePreloadRoutes()
+
+  // Memoizar valor de autenticação
+  const isAuthenticated = useMemo(() => !!user, [user])
+  
+  // Memoizar classes CSS
+  const layoutClasses = useMemo(() => ({
+    container: "min-h-screen bg-background",
+    content: "lg:ml-64",
+    main: "min-h-[calc(100vh-4rem)]"
+  }), [])
 
   // Se não estiver autenticado, renderizar apenas o conteúdo (página de login)
   if (!isAuthenticated) {
@@ -21,14 +31,18 @@ export default function Layout({ children }) {
 
   // Layout completo para usuários autenticados
   return (
-    <div className="min-h-screen bg-background">
+    <div className={layoutClasses.container}>
       <Sidebar />
-      <div className="lg:ml-64">
+      <div className={layoutClasses.content}>
         <Header />
-        <main className="min-h-[calc(100vh-4rem)]">
+        <main className={layoutClasses.main}>
           {children}
         </main>
       </div>
     </div>
   )
-}
+})
+
+Layout.displayName = 'Layout'
+
+export default Layout
